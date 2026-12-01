@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check links in Markdown files
         id: lychee
@@ -45,7 +45,7 @@ jobs:
       # On the weekly run / manual run: open an issue instead of failing silently
       - name: Open issue for broken links
         if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@v5
+        uses: peter-evans/create-issue-from-file@v6
         with:
           title: "[Issue]: Broken links found"
           content-filepath: lychee-report.md
